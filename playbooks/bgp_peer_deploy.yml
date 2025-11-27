@@ -1,0 +1,21 @@
+---
+- name: "PLaybook to test templates"
+  hosts: routers
+  gather_facts: true
+  connection: network_cli
+
+  tasks:
+
+    - name: render the template
+      set_fact:
+        rendered_bgp: "{{ lookup('template', 'bgp_peer_add.j2') }}"
+
+    - name: preview the config
+      debug:
+        msg: "{{ rendered_bgp }}"
+
+    - name: "push config"
+      cisco.ios.ios_config:
+        #src: "/home/ravi/ansible/lab/playbooks/templates/bgp.j2"
+        lines: "{{ rendered_bgp.splitlines() }}"
+        

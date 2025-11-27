@@ -1,0 +1,10 @@
+---
+
+BGP:
+  ASN: "65001"
+  peers: 
+    - neighbor: "10.0.0.4"
+      peer_asn: "65002"
+    
+    - neighbor: "10.0.0.5"
+      peer_asn: "13" 

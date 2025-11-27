@@ -1,0 +1,10 @@
+---
+
+- name: "printing some vars"
+  hosts: all
+  gather_facts: no 
+
+  tasks: 
+    - name: "displaying var stuff"
+      debug:
+        msg: "{{ hostvars }}"

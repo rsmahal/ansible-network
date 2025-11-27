@@ -1,0 +1,4 @@
+router bgp {{ BGP.ASN }}
+{% for peer in BGP.peers %}
+ no neighbor {{peer.neighbor}}
+{% endfor %}

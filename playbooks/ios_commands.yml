@@ -1,0 +1,17 @@
+---
+- name: "IOS commands"
+  hosts: cisco
+  gather_facts: false       # ← THIS MUST BE FALSE OR ABSENT
+  
+  tasks:
+    - name: Execute show version
+      cisco.ios.ios_command:
+        commands:
+          - show version
+      register: show_output
+
+    - name: Display the output
+      ansible.builtin.debug:
+        msg: |
+          ==== {{ inventory_hostname }} ====
+          {{ show_output.stdout_lines[0] | join('\n') }}

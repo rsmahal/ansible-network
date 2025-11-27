@@ -1,0 +1,14 @@
+---
+
+- name: "filter test"
+  hosts: cisco
+  tasks:
+    - name: "testing some ipv4 filter"
+      vars:
+        mylist:
+          - 5
+          - 10
+          - 4
+          - 44
+      debug:
+        msg: "{{ mylist }}"

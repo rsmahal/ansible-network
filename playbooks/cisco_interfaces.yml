@@ -1,0 +1,16 @@
+---
+
+- name: "Playbook to test conditions"
+  hosts: cisco
+  gather_facts: true
+  connection: network_cli
+
+  tasks:
+    - name: "Task 1"
+      cisco.ios.ios_interfaces:
+        state: "gathered"
+      register: ios_interfaces
+
+    - name: "show results"
+      debug:
+        msg: "{{ ios_interfaces.gathered }}"    
